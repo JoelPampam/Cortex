@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0a0c10;
+  --surface: #12151c;
+  --line: #232733;
+  --text: #edeff4;
+  --muted: #8891a3;
+  --signal: #6c8eff;
+  --ember: #ff7a59;
+}
+
+* {
+  border-color: var(--line);
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Signal trace — the signature element */
+@keyframes trace {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -40; }
+}
+
+.signal-line {
+  stroke-dasharray: 3 5;
+  animation: trace 1.2s linear infinite;
+}
+
+.signal-line.idle {
+  animation-duration: 6s;
+  opacity: 0.35;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg-in {
+  animation: fade-in 0.25s ease-out;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

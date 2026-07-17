@@ -1,0 +1,15 @@
+fastapi + uvicorn — the API server
+python-multipart — needed for file uploads
+python-dotenv — load API keys from a .env file
+anthropic — for calling Claude to generate answers (also usable for embeddings-adjacent tasks)
+chromadb — our vector store for retrieval
+pypdf — extract text from PDFs
+tiktoken — count tokens so our chunks are sized sensibly for the LLM's context window
+sentence-transformers - This downloads a small, free, local embedding model (all-MiniLM-L6-v2) 
+                        the first time it's used — no API key, no cost, runs on CPU fine.
+
+chunking.py:
+Why paragraph-based chunking instead of fixed-size? 
+Splitting text every N characters can cut a sentence or code function in half, which garbles meaning. 
+Chunking by paragraph (and keeping the last paragraph as overlap between chunks) keeps ideas intact. 
+This is exactly the kind of design decision to mention in your README.
